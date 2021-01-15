@@ -18,4 +18,8 @@ FROM base AS final
 WORKDIR /app
 COPY --from=publish /app/publish .
 COPY MijnApp-Backend/cert cert/
+
+COPY MijnApp-Backend/cert/PrivateRootCA-G1.crt /usr/local/share/ca-certificates/PrivateRootCA-G1.crt
+RUN chmod 644 /usr/local/share/ca-certificates/PrivateRootCA-G1.crt && update-ca-certificates
+
 ENTRYPOINT ["dotnet", "MijnApp-Backend.dll"]

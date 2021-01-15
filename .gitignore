@@ -7,4 +7,5 @@
 [Bb]in
 [Oo]bj
 *.pfx
+/Mijnapp-Backend/cert/*
 secrets.txt
