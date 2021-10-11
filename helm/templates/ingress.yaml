@@ -31,6 +31,9 @@ spec:
       http:
         paths:
           - path: /mijnapp-backend/(.*)
+            {{- if and .Values.ingress.pathType (semverCompare ">=1.18-0" $.Capabilities.KubeVersion.Version) }}
+            pathType: {{ .Values.ingress.pathType }}
+            {{- end }}
             backend:
               {{- if semverCompare ">=1.19-0" $.Capabilities.KubeVersion.Version }}
               service:
@@ -42,6 +45,9 @@ spec:
               servicePort: 80
               {{- end }}
           - path: /(.*)
+            {{- if and .Values.ingress.pathType (semverCompare ">=1.18-0" $.Capabilities.KubeVersion.Version) }}
+            pathType: {{ .Values.ingress.pathType }}
+            {{- end }}
             backend:
               {{- if semverCompare ">=1.19-0" $.Capabilities.KubeVersion.Version }}
               service:
@@ -57,6 +63,9 @@ spec:
       http:
         paths:
           - path: /mijnapp-backend/(.*)
+            {{- if and .Values.ingress.pathType (semverCompare ">=1.18-0" $.Capabilities.KubeVersion.Version) }}
+            pathType: {{ .Values.ingress.pathType }}
+            {{- end }}
             backend:
               {{- if semverCompare ">=1.19-0" $.Capabilities.KubeVersion.Version }}
               service:
@@ -68,6 +77,9 @@ spec:
               servicePort: 80
               {{- end }}
           - path: /(.*)
+            {{- if and .Values.ingress.pathType (semverCompare ">=1.18-0" $.Capabilities.KubeVersion.Version) }}
+            pathType: {{ .Values.ingress.pathType }}
+            {{- end }}
             backend:
               {{- if semverCompare ">=1.19-0" $.Capabilities.KubeVersion.Version }}
               service:
@@ -82,6 +94,9 @@ spec:
       http:
         paths:
           - path: /mijnapp-backend/(.*)
+            {{- if and .Values.ingress.pathType (semverCompare ">=1.18-0" $.Capabilities.KubeVersion.Version) }}
+            pathType: {{ .Values.ingress.pathType }}
+            {{- end }}
             backend:
               {{- if semverCompare ">=1.19-0" $.Capabilities.KubeVersion.Version }}
               service:
@@ -93,6 +108,9 @@ spec:
               servicePort: 80
               {{- end }}
           - path: /(.*)
+            {{- if and .Values.ingress.pathType (semverCompare ">=1.18-0" $.Capabilities.KubeVersion.Version) }}
+            pathType: {{ .Values.ingress.pathType }}
+            {{- end }}
             backend:
               {{- if semverCompare ">=1.19-0" $.Capabilities.KubeVersion.Version }}
               service:
@@ -108,6 +126,9 @@ spec:
       http:
         paths:
           - path: /mijnapp-backend/(.*)
+            {{- if and .Values.ingress.pathType (semverCompare ">=1.18-0" $.Capabilities.KubeVersion.Version) }}
+            pathType: {{ .Values.ingress.pathType }}
+            {{- end }}
             backend:
               {{- if semverCompare ">=1.19-0" $.Capabilities.KubeVersion.Version }}
               service:
@@ -119,6 +140,9 @@ spec:
               servicePort: 80
               {{- end }}
           - path: /(.*)
+            {{- if and .Values.ingress.pathType (semverCompare ">=1.18-0" $.Capabilities.KubeVersion.Version) }}
+            pathType: {{ .Values.ingress.pathType }}
+            {{- end }}
             backend:
               {{- if semverCompare ">=1.19-0" $.Capabilities.KubeVersion.Version }}
               service:
