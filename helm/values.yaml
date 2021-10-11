@@ -18,7 +18,13 @@ settings:
   digidApplicationId: Denbosch_Verhuizen
 
 security:
-  commonGroundKey: '!changeMe!'
+  adresKey: '!changeMe!'
+  orderKey: '!changeMe!'
+  brpKey: '!changeMe!'
+  verzoekenKey: '!changeMe!'
+  verzoekTypeKey: '!changeMe!'
+  processTypeKey: '!changeMe!'
+  webResourceKey: '!changeMe!'
   contractKey: aaaaaaaa
   digidCertPass: '!changeMe!'
   digidCertPath: /path/to/cert.pfx
@@ -27,6 +33,8 @@ security:
   jwtEncryptionKey: '!changeMe!'
   defaultPass: '!changeMe!'
 
+certificate:
+  existingSecret: ''
 
 resources: {}
   # We usually recommend not to specify default resources and to leave this as a conscious

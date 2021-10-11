@@ -17,7 +17,7 @@ spec:
   tls: 
   - hosts: 
     - {{ $.Values.settings.domain }}
-    secretName: {{ template "fullname" . }}
+    secretName: {{ .Values.certificate.existingSecret }}
   rules:
     {{- if and (eq $.Values.settings.env "release") $.Values.settings.subdomain }}
 
