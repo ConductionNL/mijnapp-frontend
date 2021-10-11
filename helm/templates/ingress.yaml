@@ -1,4 +1,10 @@
+{{- if semverCompare ">=1.19-0" .Capabilities.KubeVersion.Version -}}
+apiVersion: networking.k8s.io/v1
+  {{- else if semverCompare ">=1.14-0" .Capabilities.KubeVersion.Version -}}
+apiVersion: networking.k8s.io/v1beta1
+  {{- else -}}
 apiVersion: extensions/v1beta1
+  {{- end }}
 kind: Ingress
 metadata:
   annotations:
@@ -26,45 +32,101 @@ spec:
         paths:
           - path: /mijnapp-backend/(.*)
             backend:
+              {{- if semverCompare ">=1.19-0" $.Capabilities.KubeVersion.Version }}
+              service:
+                name: {{ include "name" . }}-backend
+                port:
+                  number: 80
+              {{- else }}
               serviceName: {{ include "name" . }}-backend
               servicePort: 80
+              {{- end }}
           - path: /(.*)
             backend:
+              {{- if semverCompare ">=1.19-0" $.Capabilities.KubeVersion.Version }}
+              service:
+                name: {{ include "name" . }}
+                port:
+                  number: 80
+              {{- else }}
               serviceName: {{ include "name" . }}
               servicePort: 80
+              {{- end }}
     {{- else if eq $.Values.settings.env "release" }}
     - host: {{ $.Values.settings.domain }}
       http:
         paths:
           - path: /mijnapp-backend/(.*)
             backend:
+              {{- if semverCompare ">=1.19-0" $.Capabilities.KubeVersion.Version }}
+              service:
+                name: {{ include "name" . }}-backend
+                port:
+                  number: 80
+              {{- else }}
               serviceName: {{ include "name" . }}-backend
               servicePort: 80
+              {{- end }}
           - path: /(.*)
             backend:
+              {{- if semverCompare ">=1.19-0" $.Capabilities.KubeVersion.Version }}
+              service:
+                name: {{ include "name" . }}
+                port:
+                  number: 80
+              {{- else }}
               serviceName: {{ include "name" . }}
               servicePort: 80
+          {{- end }}
     - host: www.{{ $.Values.settings.domain }}
       http:
         paths:
           - path: /mijnapp-backend/(.*)
             backend:
+              {{- if semverCompare ">=1.19-0" $.Capabilities.KubeVersion.Version }}
+              service:
+                name: {{ include "name" . }}-backend
+                port:
+                  number: 80
+              {{- else }}
               serviceName: {{ include "name" . }}-backend
               servicePort: 80
+              {{- end }}
           - path: /(.*)
             backend:
+              {{- if semverCompare ">=1.19-0" $.Capabilities.KubeVersion.Version }}
+              service:
+                name: {{ include "name" . }}
+                port:
+                  number: 80
+              {{- else }}
               serviceName: {{ include "name" . }}
               servicePort: 80
+              {{- end }}
     {{- else }}
     - host: {{ $.Values.settings.subdomain }}.{{ $.Values.settings.env }}.{{ $.Values.settings.domain }}
       http:
         paths:
-            - path: /mijnapp-backend/(.*)
-              backend:
-                serviceName: {{ include "name" . }}-backend
-                servicePort: 80
-              - path: /(.*)
-                backend:
-                  serviceName: {{ include "name" . }}
-                  servicePort: 80
+          - path: /mijnapp-backend/(.*)
+            backend:
+              {{- if semverCompare ">=1.19-0" $.Capabilities.KubeVersion.Version }}
+              service:
+                name: {{ include "name" . }}-backend
+                port:
+                  number: 80
+              {{- else }}
+              serviceName: {{ include "name" . }}-backend
+              servicePort: 80
+              {{- end }}
+          - path: /(.*)
+            backend:
+              {{- if semverCompare ">=1.19-0" $.Capabilities.KubeVersion.Version }}
+              service:
+                name: {{ include "name" . }}
+                port:
+                  number: 80
+              {{- else }}
+              serviceName: {{ include "name" . }}
+              servicePort: 80
+              {{- end }}
     {{- end }}
